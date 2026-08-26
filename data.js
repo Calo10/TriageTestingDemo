@@ -1,0 +1,58 @@
+const PRODUCTS = [
+  {
+    id: "p1",
+    name: "Cedar Desk Organizer",
+    category: "home",
+    price: 24.5,
+    description: "Keep pens and notes tidy with a solid cedar tray.",
+  },
+  {
+    id: "p2",
+    name: "Canvas Weekender Bag",
+    category: "outdoors",
+    price: 68,
+    description: "Water-resistant canvas bag for short trips.",
+  },
+  {
+    id: "p3",
+    name: "USB-C Hub Pro",
+    category: "technology",
+    price: 49.99,
+    description: "Seven-port hub with HDMI and SD card reader.",
+  },
+  {
+    id: "p4",
+    name: "Ceramic Pour-Over Set",
+    category: "home",
+    price: 32,
+    description: "Matte ceramic dripper with matching mug.",
+  },
+  {
+    id: "p5",
+    name: "Trail Water Bottle 1L",
+    category: "outdoors",
+    price: 18.75,
+    description: "Insulated bottle that keeps drinks cold for 24 hours.",
+  },
+  {
+    id: "p6",
+    name: "Noise-Cancel Buds",
+    category: "technology",
+    price: 89.0,
+    description: "Wireless earbuds with active noise cancellation.",
+  },
+  {
+    id: "p7",
+    name: "Linen Throw Blanket",
+    category: "home",
+    price: 45,
+    description: "Soft stonewashed linen for the sofa or bed.",
+  },
+  {
+    id: "p8",
+    name: "Pocket LED Lantern",
+    category: "outdoors",
+    price: 9.99,
+    description: "Compact lantern with three brightness levels.",
+  },
+];

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickCart — Demo Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">QuickCart</a>
+    <nav class="nav">
+      <a href="index.html">Shop</a>
+      <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Everyday essentials</p>
+        <h1>Shop smarter with QuickCart</h1>
+        <p class="lede">A lightweight demo storefront for browsing products, managing a cart, and checking out.</p>
+        <a class="btn primary" href="#catalog">Browse products</a>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog">
+      <div class="section-head">
+        <h2>Catalog</h2>
+        <div class="filters">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="all">All</option>
+            <option value="home">Home</option>
+            <option value="tech">Tech</option>
+            <option value="outdoors">Outdoors</option>
+          </select>
+          <label for="sort-by">Sort</label>
+          <select id="sort-by">
+            <option value="name">Name A–Z</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+          <input id="search" type="search" placeholder="Search products…" />
+        </div>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <section class="promo">
+      <h2>Member discount</h2>
+      <p>Enter code <code>SAVE10</code> at checkout for 10% off your order. Free shipping on orders of $50 or more.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2024 QuickCart Demo. For testing only.</p>
+    <a href="help.html">Help Center</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initShopPage();
+    });
+  </script>
+</body>
+</html>
