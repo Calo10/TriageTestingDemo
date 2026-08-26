@@ -51,10 +51,13 @@ function addToCart(productId) {
 }
 
 function setQty(productId, qty) {
-  let cart = getCart();
+  if (qty < 1) {
+    removeFromCart(productId);
+    return;
+  }
+  const cart = getCart();
   const item = cart.find((i) => i.id === productId);
   if (!item) return;
-  // BUG: quantity can reach 0 and stay in the cart instead of being removed
   item.qty = qty;
   saveCart(cart);
 }
