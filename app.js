@@ -81,10 +81,6 @@ function computeTotals(cart, promoCode) {
     discountRate = 0.1;
   }
 
-  // BUG: stacked discount rate grows every time Apply succeeds (see promo submit handler)
-  const stacked = Number(localStorage.getItem("quickcart_discount_rate") || 0);
-  if (stacked > 0) discountRate = stacked;
-
   discount = subtotal * discountRate;
 
   // BUG: free shipping uses strict greater-than, so exactly $50 still pays shipping
@@ -247,10 +243,12 @@ function initCartPage() {
     e.preventDefault();
     const code = promoInput.value.trim();
     if (code.toUpperCase() === "SAVE10") {
-      setAppliedPromo(code.toUpperCase());
-      const current = Number(localStorage.getItem("quickcart_discount_rate") || 0);
-      // BUG (complex): each successful Apply increases the discount rate by another 10%
-      localStorage.setItem("quickcart_discount_rate", String(current + 0.1));
+      if (getAppliedPromo().toUpperCase() === "SAVE10") {
+        promoMessage.textContent = "Promo already applied.";
+        promoMessage.className = "promo-message ok";
+        return;
+      }
+      setAppliedPromo("SAVE10");
       promoMessage.textContent = "Promo applied: 10% off.";
       promoMessage.className = "promo-message ok";
       render();
@@ -278,7 +276,6 @@ function initCartPage() {
       }`;
       checkoutMessage.className = "checkout-message ok";
       saveCart([]);
-      localStorage.removeItem("quickcart_discount_rate");
       setAppliedPromo("");
       promoInput.value = "";
       checkoutBtn.disabled = false;
